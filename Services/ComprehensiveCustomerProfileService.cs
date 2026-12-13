@@ -1064,7 +1064,7 @@ WHERE C.ContractNo = @ContractNo;";
         {
             if (inst.DueDate.HasValue && inst.DueDate.Value.Date <= today)
             {
-                totalPayableAmount += inst.TotalPayableAmount;
+                totalPayableAmount += (long)Math.Round(inst.TotalPayableAmount, MidpointRounding.AwayFromZero);
                 arrearsCount++;
             }
         }

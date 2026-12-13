@@ -41,7 +41,8 @@ public class InquiryApiInstallment
     public int Number { get; set; }
     public string? Status { get; set; }
     public DateTime? DueDate { get; set; }
-    public long InstallmentAmount { get; set; }
-    public long PenaltyAmount { get; set; }
-    public long TotalPayableAmount { get; set; }
+    // API بانک گاهی مبلغ را اعشاری برمی‌گرداند؛ long باعث JsonException می‌شود
+    public decimal InstallmentAmount { get; set; }
+    public decimal PenaltyAmount { get; set; }
+    public decimal TotalPayableAmount { get; set; }
 }

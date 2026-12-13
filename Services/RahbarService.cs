@@ -155,21 +155,24 @@ public class RahbarService : IRahbarService
         foreach (var inst in installments)
         {
             var isDue = inst.DueDate.HasValue && inst.DueDate.Value.Date <= today;
+            var installmentAmount = (long)Math.Round(inst.InstallmentAmount, MidpointRounding.AwayFromZero);
+            var penaltyAmount = (long)Math.Round(inst.PenaltyAmount, MidpointRounding.AwayFromZero);
+            var totalPayableAmt = (long)Math.Round(inst.TotalPayableAmount, MidpointRounding.AwayFromZero);
 
             result.Installments.Add(new RahbarInstallmentItem
             {
                 Number = inst.Number,
                 Status = inst.Status,
                 DueDate = inst.DueDate,
-                InstallmentAmount = inst.InstallmentAmount,
-                PenaltyAmount = inst.PenaltyAmount,
-                TotalPayableAmount = inst.TotalPayableAmount,
+                InstallmentAmount = installmentAmount,
+                PenaltyAmount = penaltyAmount,
+                TotalPayableAmount = totalPayableAmt,
                 IsDue = isDue
             });
 
             if (isDue)
             {
-                totalPayable += inst.TotalPayableAmount;
+                totalPayable += totalPayableAmt;
                 dueCount++;
             }
         }
@@ -343,7 +346,7 @@ ORDER BY TRY_CAST(ArrearsCount AS INT) DESC,NationalCode ;";
                         {
                             if (inst.DueDate.HasValue && inst.DueDate.Value.Date <= today)
                             {
-                                totalPayable += inst.TotalPayableAmount;
+                                totalPayable += (long)Math.Round(inst.TotalPayableAmount, MidpointRounding.AwayFromZero);
                                 dueCount++;
                             }
                         }
