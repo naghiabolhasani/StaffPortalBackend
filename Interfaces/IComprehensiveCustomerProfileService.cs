@@ -24,7 +24,10 @@ public interface IComprehensiveCustomerProfileService
     Task<List<TreasuryItem>> GetTreasuryAsync(long contractRef);
 
     Task<List<SettlementDetailItem>> GetSettlementDetailAsync(long contractRef);   // ← جدید
+<<<<<<< HEAD
     Task<List<PaymentForfeitDetail>> GetPaymentForfeitDetailsAsync(long contractRef);
+=======
+>>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250
 
 
     Task<List<ChecksItem>> GetChecksAsync(long contractRef);
@@ -41,4 +44,8 @@ public interface IComprehensiveCustomerProfileService
     string contractNo,
     string? mobile1,
     string? mobile2);
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250

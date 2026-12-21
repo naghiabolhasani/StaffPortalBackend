@@ -236,7 +236,10 @@ public class SettlementDetailItem
 {
     public string? ContractNo { get; set; }
     public long ContractSerial { get; set; }
+<<<<<<< HEAD
     public int? ContractStatus { get; set; }
+=======
+>>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250
 
     public decimal? InsuranceIssuedAmount { get; set; }
 
@@ -245,6 +248,7 @@ public class SettlementDetailItem
     public decimal? UnpaidPenaltyAmount { get; set; }
     public decimal? FinalSettlementAmount { get; set; }
     public decimal? KarmozdVosoolMotalebat { get; set; }
+<<<<<<< HEAD
     public decimal? RecalculatedPenalty { get; set; }
 }
 
@@ -259,6 +263,8 @@ public class PaymentForfeitDetail
     public decimal? OldForfeit { get; set; }
     public decimal? NewForfeit { get; set; }
     public long? NewBacking { get; set; }
+=======
+>>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -294,4 +300,8 @@ public class SendCustomSmsResult
     public string? Message { get; set; }
     public string? ContractNo { get; set; }
     public string? FinalMessage { get; set; }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250

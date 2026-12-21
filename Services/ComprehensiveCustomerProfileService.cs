@@ -344,13 +344,20 @@ WHERE C.Serial = @ContractRef;
 DECLARE @TodayDate CHAR(8) = LEFT(FORMAT(GETDATE(), 'yyyyMMdd', 'fa-ir'), 8);
 
 -- اجرای SP_Clear
+<<<<<<< HEAD
 IF EXISTS (SELECT 1 FROM Leasing.dbo.FUNContract WHERE Serial = @ContractRef AND ISNULL(Status, 0) <> 11)
     EXEC Leasing.dbo.SP_Clear @ContractRef, @TodayDate, '', 1, @TodayDate, 'Staff', 1, 0;
+=======
+EXEC Leasing.dbo.SP_Clear @ContractRef, @TodayDate, '', 1, @TodayDate, 'Staff', 1, 0;
+>>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250
 
 SELECT 
     C.ContractNo,
     C.Serial AS ContractSerial,
+<<<<<<< HEAD
     C.Status AS ContractStatus,
+=======
+>>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250
     L.ForFeit AS Penalty,
     L.ClearAmount AS ClearAmount,
     CASE 
@@ -393,6 +400,7 @@ WHERE C.Serial = @ContractRef;";
 
         var list = result.ToList();
 
+<<<<<<< HEAD
         foreach (var item in list)
         {
             if (item.ContractStatus == 11)
@@ -427,20 +435,26 @@ ORDER BY [Row], FunPaymentRef;", new { ContractRef = contractRef }, transaction)
             await connection.CloseAsync();
         }
 
+=======
+>>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250
         // ═══════════════════════════════════════════════════════════
         //  محاسبه نهایى
         // ═══════════════════════════════════════════════════════════
         foreach (var item in list)
         {
+<<<<<<< HEAD
             if (item.ContractStatus == 11)
             {
                 item.FinalSettlementAmount = item.ClearAmount;
                 continue;
             }
+=======
+>>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250
             if (item.UnpaidPenaltyAmount < 0)
                 item.UnpaidPenaltyAmount = 0;
 
             item.FinalSettlementAmount =
+<<<<<<< HEAD
                 (item.UnpaidPenaltyAmount ?? 0m) + (item.ClearAmount ?? 0m) -
                 (item.Penalty ?? 0m) + (item.RecalculatedPenalty ?? 0m);
             item.ClearAmount = (item.ClearAmount ?? 0m) - (item.Penalty ?? 0m) + (item.RecalculatedPenalty ?? 0m);
@@ -461,6 +475,13 @@ ORDER BY [Row], FunPaymentRef;", new { ContractRef = contractRef });
         return details.ToList();
     }
     //  SendSms — پیامک‌های ارسالى
+=======
+                (item.UnpaidPenaltyAmount ?? 0m) + (item.ClearAmount ?? 0m);
+        }
+
+        return list;
+    }    //  SendSms — پیامک‌های ارسالى
+>>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250
     // ═══════════════════════════════════════════════════════════════
     public async Task<List<SendSmsItem>> GetSendSmsAsync(long contractRef)
     {
@@ -1627,4 +1648,8 @@ VALUES
             };
         }
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250

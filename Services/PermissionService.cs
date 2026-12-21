@@ -18,6 +18,11 @@ public class PermissionService : IPermissionService
     private readonly IMemoryCache _cache;
     private readonly ILogger<PermissionService> _logger;
 
+<<<<<<< HEAD
+=======
+    private const int CacheExpirationMinutes = 15;
+
+>>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250
     public PermissionService(
         IConfiguration configuration,
         IMemoryCache cache,
@@ -33,14 +38,28 @@ public class PermissionService : IPermissionService
     // ============================================================
     public async Task<bool> HasPermissionAsync(int userId, string permissionName)
     {
+<<<<<<< HEAD
         if (await IsSuperAdminAsync(userId))
             return true;
 
+=======
+        var cacheKey = $"UserPerms_{userId}";
+
+        // بررسی کش
+        if (_cache.TryGetValue(cacheKey, out HashSet<string>? cachedPermissions)
+            && cachedPermissions != null)
+        {
+            return cachedPermissions.Contains(permissionName);
+        }
+
+        // اگر کش نبود، همه مجوزها را بگیر و در کش بگذار
+>>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250
         var allPermissions = await GetUserPermissionsAsync(userId);
         var permissionSet = new HashSet<string>(
             allPermissions.Select(p => $"{p.Resource}.{p.Action}"),
             StringComparer.OrdinalIgnoreCase);
 
+<<<<<<< HEAD
         return permissionSet.Contains(permissionName);
     }
 
@@ -60,6 +79,11 @@ SELECT CASE WHEN EXISTS (
       AND u.Active = 1
 ) THEN 1 ELSE 0 END;", new { UserId = userId });
         return isSuperAdmin;
+=======
+        _cache.Set(cacheKey, permissionSet, TimeSpan.FromMinutes(CacheExpirationMinutes));
+
+        return permissionSet.Contains(permissionName);
+>>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250
     }
 
     // ============================================================
@@ -150,6 +174,11 @@ SELECT CASE WHEN EXISTS (
     public void InvalidateUserCache(int userId)
     {
         _cache.Remove($"UserPerms_{userId}");
+<<<<<<< HEAD
         _cache.Remove($"UserSuperAdmin_{userId}");
     }
 }
+=======
+    }
+}
+>>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250

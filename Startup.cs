@@ -72,7 +72,10 @@ public static class Startup
 
         services.AddHostedService<RahbarBulkInquiryBackgroundService>();
         services.AddScoped<IComprehensiveCustomerProfileService, ComprehensiveCustomerProfileService>();
+<<<<<<< HEAD
         services.AddScoped<ISettlementPrintService, SettlementPrintService>();
+=======
+>>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250
         services.AddScoped<IValidator<SetPasswordRequest>, SetPasswordRequestValidator>();
         services.AddScoped<ISimilarCustomerService, SimilarCustomerService>();
         services.AddHostedService<SmsSyncBackgroundService>();
@@ -162,7 +165,10 @@ public static class Startup
         app.MapUserEndpoints();
         app.MapReceiveSmsEndpoints();
         app.MapComprehensiveCustomerProfileEndpoints();  // ← جدید
+<<<<<<< HEAD
         app.MapSettlementPrintEndpoint();
+=======
+>>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250
 
         app.MapDynamicReportEndpoints();
         app.MapStaffContractFacilityEndpoints();
@@ -171,4 +177,8 @@ public static class Startup
         app.MapGeneralEndpoints();
         app.MapRahbarEndpoints();
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250

@@ -77,9 +77,12 @@ public class StaffAuthService : IStaffAuthService
                 .ToList()
         };
 
+<<<<<<< HEAD
         if (await _permissionService.IsSuperAdminAsync(user.Id))
             result.Permissions.Add("*");
 
+=======
+>>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250
         _logger.LogInformation("Staff login successful for user {UserId} ({Username})",
             user.Id, user.Username);
 
@@ -125,4 +128,8 @@ public class StaffAuthService : IStaffAuthService
 
         return new string(input.Select(c => persianDigits.TryGetValue(c, out var p) ? p : c).ToArray());
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250
