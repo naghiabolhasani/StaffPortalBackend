@@ -41,7 +41,6 @@ public static class ComprehensiveCustomerProfileEndpoints
     .Produces<StandardResponse<object>>(400)
     .Produces<StandardResponse<object>>(500);
 
-<<<<<<< HEAD
         app.MapPost("/comprehensive-customer-profile/payment-forfeit-details", HandlePaymentForfeitDetails)
             .WithName("ComprehensivePaymentForfeitDetails")
             .WithTags("ComprehensiveCustomerProfile")
@@ -60,8 +59,6 @@ public static class ComprehensiveCustomerProfileEndpoints
             .RequirePermission("StaffMainPage.ComprehensiveCustomerProfiles")
             .RequirePermission("ComprehensiveCustomerProfiles.ForfeitDetails");
 
-=======
->>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250
         // ═══════════════════════════════════════════════════════════
         //  Contract Detail
         // ═══════════════════════════════════════════════════════════
@@ -525,7 +522,6 @@ public static class ComprehensiveCustomerProfileEndpoints
                 statusCode: 500);
         }
     }
-<<<<<<< HEAD
     private static async Task<IResult> HandlePaymentForfeitDetails(
         [FromBody] ComprehensivePayDetailRequest request,
         [FromServices] IComprehensiveCustomerProfileService service,
@@ -552,8 +548,6 @@ public static class ComprehensiveCustomerProfileEndpoints
         }
     }
 
-=======
->>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250
     private static async Task<IResult> HandleSettlementDetail(
     [FromBody] ComprehensivePayDetailRequest request,
     [FromServices] IComprehensiveCustomerProfileService service,
@@ -585,13 +579,10 @@ public static class ComprehensiveCustomerProfileEndpoints
                 Count = data.Count
             });
         }
-<<<<<<< HEAD
         catch (InvalidOperationException ex)
         {
             return Results.Json(StandardResponse<object>.Failure(ex.Message), statusCode: 400);
         }
-=======
->>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250
         catch (Exception ex)
         {
             logger.LogError(ex, "خطا در دریافت جزئیات تسویه");
@@ -1283,8 +1274,4 @@ public static class ComprehensiveCustomerProfileEndpoints
 
 
     
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 59d41ee607c1efdb7aa7a67d32c7caafd4310250
